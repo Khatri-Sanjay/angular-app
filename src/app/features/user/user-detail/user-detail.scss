@@ -1,0 +1,56 @@
+.fs-7 { font-size: 0.875rem !important; }
+
+@media (max-width: 575.98px) {
+  .fs-7 { font-size: 0.8rem !important; }
+}
+
+@media (max-width: 767.98px) {
+  .btn-sm {
+    padding: 0.5rem 0.75rem;
+    min-height: 38px;
+  }
+}
+
+@media (max-width: 359px) {
+  .container-fluid {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .card-body {
+    padding: 0.75rem !important;
+  }
+
+  .btn {
+    font-size: 0.75rem;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .col-lg-8 {
+    flex: 0 0 auto;
+    width: 65%;
+  }
+
+  .col-lg-4 {
+    flex: 0 0 auto;
+    width: 35%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .container-fluid {
+    max-width: 1320px;
+    margin: 0 auto;
+  }
+}
+
+.text-break {
+  word-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+.btn:focus,
+.btn:focus-visible {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}

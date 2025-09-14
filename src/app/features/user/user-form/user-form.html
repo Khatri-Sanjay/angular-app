@@ -1,0 +1,300 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <div class="card shadow border-0">
+      <div class="card-header bg-gradient bg-primary text-white py-3">
+        <h5 class="card-title mb-0 text-center fw-bold">
+          <i class="fas fa-user-plus me-2"></i>Add New User
+        </h5>
+      </div>
+
+      <div class="card-body">
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+
+          <div class="mb-4">
+            <h6 class="text-primary border-bottom pb-2 fw-semibold">
+              <i class="fas fa-user me-2"></i>Personal Information
+            </h6>
+
+            <div class="row g-2">
+              <div class="col-sm-4">
+                <label for="name" class="form-label fw-medium small">
+                  <i class="fas fa-signature me-1"></i>Full Name
+                </label>
+                <input
+                  id="name"
+                  formControlName="name"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('name')?.invalid && userForm.get('name')?.touched"
+                  placeholder="Enter full name"
+                />
+                @if (userForm.get('name')?.invalid && userForm.get('name')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Name is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-4">
+                <label for="username" class="form-label fw-medium small">
+                  <i class="fas fa-at me-1"></i>Username
+                </label>
+                <input
+                  id="username"
+                  formControlName="username"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('username')?.invalid && userForm.get('username')?.touched"
+                  placeholder="Enter username"
+                />
+                @if (userForm.get('username')?.invalid && userForm.get('username')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Username is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-4">
+                <label for="email" class="form-label fw-medium small">
+                  <i class="fas fa-envelope me-1"></i>Email Address
+                </label>
+                <input
+                  id="email"
+                  formControlName="email"
+                  type="email"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('email')?.invalid && userForm.get('email')?.touched"
+                  placeholder="Enter email address"
+                />
+                @if (userForm.get('email')?.invalid && userForm.get('email')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Valid email is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-4">
+                <label for="phone" class="form-label fw-medium small">
+                  <i class="fas fa-phone me-1"></i>Phone Number
+                </label>
+                <input
+                  id="phone"
+                  formControlName="phone"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('phone')?.invalid && userForm.get('phone')?.touched"
+                  placeholder="Enter phone number"
+                />
+                @if (userForm.get('phone')?.invalid && userForm.get('phone')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Phone number is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-4">
+                <label for="website" class="form-label fw-medium small">
+                  <i class="fas fa-globe me-1"></i>Website
+                </label>
+                <input
+                  id="website"
+                  formControlName="website"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('website')?.invalid && userForm.get('website')?.touched"
+                  placeholder="Enter website URL"
+                />
+                @if (userForm.get('website')?.invalid && userForm.get('website')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Website is required.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h6 class="text-primary border-bottom pb-2 mb-3 fw-semibold">
+              <i class="fas fa-building me-2"></i>Company Information
+            </h6>
+
+            <div class="row g-2">
+              <div class="col-sm-4">
+                <label for="companyName" class="form-label fw-medium small">
+                  <i class="fas fa-building me-1"></i>Company Name
+                </label>
+                <input
+                  id="companyName"
+                  formControlName="companyName"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('companyName')?.invalid && userForm.get('companyName')?.touched"
+                  placeholder="Enter company name"
+                />
+                @if (userForm.get('companyName')?.invalid && userForm.get('companyName')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Company name is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-4">
+                <label for="catchPhrase" class="form-label fw-medium small">
+                  <i class="fas fa-quote-left me-1"></i>Catch Phrase
+                </label>
+                <input
+                  id="catchPhrase"
+                  formControlName="catchPhrase"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('catchPhrase')?.invalid && userForm.get('catchPhrase')?.touched"
+                  placeholder="Enter catch phrase"
+                />
+                @if (userForm.get('catchPhrase')?.invalid && userForm.get('catchPhrase')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Catch phrase is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-4">
+                <label for="bs" class="form-label fw-medium small">
+                  <i class="fas fa-lightbulb me-1"></i>Business Focus
+                </label>
+                <input
+                  id="bs"
+                  formControlName="bs"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('bs')?.invalid && userForm.get('bs')?.touched"
+                  placeholder="Enter business focus"
+                />
+                @if (userForm.get('bs')?.invalid && userForm.get('bs')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Business focus is required.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <h6 class="text-primary border-bottom pb-2 mb-3 fw-semibold">
+              <i class="fas fa-map-marker-alt me-2"></i>Address Information
+            </h6>
+
+            <div class="row g-2">
+              <div class="col-sm-3">
+                <label for="street" class="form-label fw-medium small">
+                  <i class="fas fa-road me-1"></i>Street Address
+                </label>
+                <input
+                  id="street"
+                  formControlName="street"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('street')?.invalid && userForm.get('street')?.touched"
+                  placeholder="Enter street address"
+                />
+                @if (userForm.get('street')?.invalid && userForm.get('street')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Street address is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-3">
+                <label for="suite" class="form-label fw-medium small">
+                  <i class="fas fa-door-open me-1"></i>Suite/Apt
+                </label>
+                <input
+                  id="suite"
+                  formControlName="suite"
+                  class="form-control form-control-sm"
+                  placeholder="Suite/Apt (optional)"
+                />
+              </div>
+
+              <div class="col-sm-3">
+                <label for="city" class="form-label fw-medium small">
+                  <i class="fas fa-city me-1"></i>City
+                </label>
+                <input
+                  id="city"
+                  formControlName="city"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('city')?.invalid && userForm.get('city')?.touched"
+                  placeholder="Enter city"
+                />
+                @if (userForm.get('city')?.invalid && userForm.get('city')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>City is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-3">
+                <label for="zipcode" class="form-label fw-medium small">
+                  <i class="fas fa-mail-bulk me-1"></i>Zipcode
+                </label>
+                <input
+                  id="zipcode"
+                  formControlName="zipcode"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('zipcode')?.invalid && userForm.get('zipcode')?.touched"
+                  placeholder="Enter zipcode"
+                />
+                @if (userForm.get('zipcode')?.invalid && userForm.get('zipcode')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Zipcode is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-3">
+                <label for="lat" class="form-label fw-medium small">
+                  <i class="fas fa-compass me-1"></i>Latitude
+                </label>
+                <input
+                  id="lat"
+                  formControlName="lat"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('lat')?.invalid && userForm.get('lat')?.touched"
+                  placeholder="Enter latitude"
+                />
+                @if (userForm.get('lat')?.invalid && userForm.get('lat')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Latitude is required.
+                  </div>
+                }
+              </div>
+
+              <div class="col-sm-3">
+                <label for="lng" class="form-label fw-medium small">
+                  <i class="fas fa-compass me-1"></i>Longitude
+                </label>
+                <input
+                  id="lng"
+                  formControlName="lng"
+                  class="form-control form-control-sm"
+                  [class.is-invalid]="userForm.get('lng')?.invalid && userForm.get('lng')?.touched"
+                  placeholder="Enter longitude"
+                />
+                @if (userForm.get('lng')?.invalid && userForm.get('lng')?.touched) {
+                  <div class="invalid-feedback small">
+                    <i class="fas fa-exclamation-circle me-1"></i>Longitude is required.
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+
+          <div class="d-grid">
+            <button
+              type="submit"
+              [disabled]="userForm.invalid"
+              class="btn btn-primary"
+              [class.btn-secondary]="userForm.invalid"
+            >
+              <i class="fas fa-user-plus me-2"></i>
+                Add User
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
